@@ -1,0 +1,49 @@
+:root{
+  --bg:#0b0f14; --panel:#121821; --ink:#e7edf5; --muted:#9fb0c6; --brand:#5ac8fa;
+  --accent:#a78bfa; --warn:#ffb020; --danger:#ff6b6b; --ok:#35c759;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+.hdr,.ftr{padding:12px 16px; background:#0d131b; border-bottom:1px solid #1d2633}
+.ftr{border-top:1px solid #1d2633; border-bottom:none; color:var(--muted)}
+.wrap{display:grid; grid-template-columns:340px 1fr; gap:12px; padding:12px}
+.panel{background:var(--panel); border:1px solid #1d2633; border-radius:14px; padding:12px}
+.controls label{display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; margin:8px 0}
+.controls input[type=range]{grid-column:1/-1}
+.controls .val{font-variant-numeric:tabular-nums; color:var(--brand)}
+.controls .row{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap}
+.controls button{
+  background:#182233; border:1px solid #263146; color:#d6e2f3; padding:8px 10px; border-radius:10px; cursor:pointer;
+}
+.controls button:disabled{opacity:.5; cursor:not-allowed}
+.pill{padding:4px 8px; border-radius:999px; background:#2a3344; color:#cbd6e6}
+.pill.ok{background:#173a2a; color:#cbf1da}
+.pill.bad{background:#432022; color:#ffd6d9}
+
+.canvas-wrap{position:relative; display:grid; grid-template-columns:1fr 340px; gap:12px}
+#fluidCanvas{width:100%; height:auto; display:block; background:#000}
+#overlayCanvas,#pythonPreview{background:#04070b; border:1px solid #1d2633; border-radius:8px}
+
+.legend{margin-top:8px; display:flex; gap:8px; flex-wrap:wrap}
+.chip{padding:6px 10px; border-radius:999px; background:#1a2231; color:#a7b7ce; border:1px solid #22304a}
+
+.metrics {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #1e1e1e;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.metrics h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #4fc3f7;
+}
+.metrics ul { list-style: none; margin: 0; padding: 0; }
+.metrics li { margin: 0.25rem 0; }
+.metrics strong { color: #81d4fa; }

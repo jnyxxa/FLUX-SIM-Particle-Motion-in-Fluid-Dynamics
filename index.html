@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FLUX-SIM v2 — Fluid Particles & Webcam Flow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hdr">
+    <h1>FLUX-SIM: Fluid Particles × Webcam Optical Flow</h1>
+  </header>
+
+  <div class="wrap">
+    <aside class="panel controls">
+      <section class="block">
+        <h3>Controls</h3>
+        <label>Viscosity (Pa·s)
+          <input id="visc" type="range" min="0" max="1" step="0.01" value="0.15">
+          <span id="viscVal" class="val">0.15</span>
+        </label>
+        <label>Flow Speed (m/s)
+          <input id="flow" type="range" min="0" max="5" step="0.05" value="1.00">
+          <span id="flowVal" class="val">1.00</span>
+        </label>
+        <label>Gravity (m/s²)
+          <input id="grav" type="range" min="0" max="20" step="0.1" value="9.8">
+          <span id="gravVal" class="val">9.8</span>
+        </label>
+        <label>Pressure (Pa)
+          <input id="press" type="range" min="0" max="2000" step="10" value="400">
+          <span id="pressVal" class="val">400</span>
+        </label>
+
+        <div class="row">
+          <button id="btnStart">Start Trial</button>
+          <button id="btnStop">Stop Trial</button>
+          <button id="btnExportCSV">Export CSV</button>
+          <button id="restartBtn" title="Reset particles, baselines">Restart</button>
+          <button id="softRestartBtn" title="Reset particles only">Soft Restart</button>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <h3>Live Metrics</h3>
+        <ul>
+          <li><strong>Avg Velocity:</strong> <span id="mAvgVel">–</span> m/s</li>
+          <li><strong>Dispersion:</strong> <span id="mDisp">–</span></li>
+          <li><strong>Turb. Intensity (TI):</strong> <span id="mTI">–</span></li>
+          <li><strong>Peak Vorticity:</strong> <span id="mVort">–</span> 1/s</li>
+        </ul>
+        <div id="scenarioRationale" style="margin-top:8px; font-size:0.9em; font-style:italic; color:#ddd;">
+          Scenario rationale will appear here...
+          <div id="statusBox" class="pill"></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h3>Barrier</h3>
+        <label>Type
+          <select id="barrierType">
+            <option value="none">None</option>
+            <option value="circle" selected>Circle</option>
+            <option value="rect">Rectangle</option>
+            <option value="line">Line</option>
+            <option value="right-angle">Right Angle</option>
+            <option value="wedge">Wedge</option>
+          </select>
+        </label>
+        <label>Size
+          <input id="barrierSize" type="range" min="10" max="150" step="1" value="60">
+          <span id="barrierSizeVal" class="val">60</span>
+        </label>
+      </section>
+
+      <section class="block">
+        <h3>Webcam / Server</h3>
+        <label>WS URL
+          <input id="wsUrl" type="text" value="ws://localhost:8765">
+        </label>
+        <div class="row">
+          <button id="wsConnect">Connect</button>
+          <span id="wsState" class="pill">Disconnected</span>
+        </div>
+        <div style="margin-top:6px;">
+          <label>
+            <input type="checkbox" id="toggleWebcamVectors" checked>
+            Show webcam vectors overlay
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <main class="panel main">
+      <div class="canvas-wrap">
+        <canvas id="fluidCanvas" width="1020" height="600"></canvas>
+        <canvas id="overlayCanvas" width="340" height="255"></canvas>
+        <canvas id="webcamPreview" width="340" height="255"></canvas>
+      </div>
+      <div class="legend">
+        <span class="chip">Heat map = cell average speed</span>
+        <span class="chip">White lines = sim vectors</span>
+        <span class="chip">Yellow arrows = webcam optical flow</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
